@@ -3,12 +3,12 @@
 
 Env: GMAIL_USER, GMAIL_APP_PASSWORD, optional MAIL_TO (defaults to GMAIL_USER), PORT (default 8787).
 """
-import json, os, smtplib, time
+import html, json, os, smtplib, time
 from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-FIELDS = {'name': 'Имя', 'phone': 'Телефон', 'product': 'Интересует', 'message': 'Комментарий', 'page': 'Страница', 'language': 'Язык'}
-LIMITS = {'name': 100, 'phone': 30, 'product': 200, 'message': 2000, 'page': 100, 'language': 5}
+FIELDS = {'name': 'Имя', 'phone': 'Телефон', 'product': 'Интересует', 'message': 'Комментарий'}
+LIMITS = {'name': 100, 'phone': 30, 'product': 200, 'message': 2000}
 RATE = 5, 600  # at most 5 requests per IP per 10 minutes
 hits = {}  # shortcut: in-memory per-IP limiter, resets on restart; fine for one small site
 
@@ -30,13 +30,23 @@ def limited(ip, now):
     return len(recent) >= RATE[0]
 
 
+def render_html(rows):
+    cells = ''.join(
+        f'<tr><td style="padding:10px 0;color:#6b7c7b;font-size:15px;vertical-align:top;width:140px">{label}</td>'
+        f'<td style="padding:10px 0;font-size:20px;font-weight:700;color:#12302f">{html.escape(value).replace(chr(10), "<br>")}</td></tr>'
+        for label, value in rows)
+    return f'<table style="font-family:Arial,sans-serif;border-collapse:collapse">{cells}</table>'
+
+
 def send(req):
     user = os.environ['GMAIL_USER']
     msg = EmailMessage()
     msg['Subject'] = f"Заявка с сайта: {req['product'] or 'без продукта'}"
     msg['From'] = f'Qaz Group сайт <{user}>'
     msg['To'] = os.environ.get('MAIL_TO') or user
-    msg.set_content('\n'.join(f'{label}: {req[key]}' for key, label in FIELDS.items() if req[key]))
+    rows = [(label, req[key]) for key, label in FIELDS.items() if req[key]]
+    msg.set_content('\n'.join(f'{label}: {value}' for label, value in rows))
+    msg.add_alternative(render_html(rows), subtype='html')
     with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=20) as smtp:
         smtp.login(user, os.environ['GMAIL_APP_PASSWORD'])
         smtp.send_message(msg)
@@ -79,6 +89,8 @@ if __name__ == '__main__':
             try: clean(bad); raise AssertionError(bad)
             except ValueError: pass
         assert not any(limited('t', 0) for _ in range(5)) and limited('t', 1) and not limited('t', 700)
+        page = render_html([('Имя', '<b>x</b>'), ('Комментарий', 'a\nb')])
+        assert '&lt;b&gt;x' in page and 'a<br>b' in page and 'Страница' not in page
         print('ok')
     else:
         ThreadingHTTPServer(('127.0.0.1', int(os.environ.get('PORT', 8787))), Handler).serve_forever()

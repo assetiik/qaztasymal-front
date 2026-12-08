@@ -242,7 +242,7 @@ document.querySelectorAll('[data-request-form]').forEach(form => form.addEventLi
     const response = await fetch(REQUEST_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...request, page: location.pathname, language: lang })
+      body: JSON.stringify(request)
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || String(result.success) !== 'true') throw new Error(result.message || `HTTP ${response.status}`);
