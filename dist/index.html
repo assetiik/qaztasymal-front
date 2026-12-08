@@ -14,8 +14,8 @@
   <meta property="og:image" content="https://qaztasymal.kz/assets/hero.png">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/assets/fonts.css">
-  <link rel="stylesheet" href="/styles.css?v=8">
-  <script src="/app.js?v=8" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=9">
+  <script src="/app.js?v=9" defer></script>
 </head>
 <body>
   <a href="#main" class="skip-link" data-i18n="skip">Перейти к содержимому</a>
@@ -103,8 +103,8 @@
       <div class="request-copy"><span class="eyebrow" data-i18n="requestEyebrow">ОСТАЛИСЬ ВОПРОСЫ?</span><h2 id="request-title" data-i18n="requestTitle">Оставьте заявку</h2><p data-i18n="requestText">Мы свяжемся с вами, расскажем о продуктах Qaz Group и ответим на вопросы о сотрудничестве.</p><div class="request-contacts"><a href="tel:+77768534990">+7 776 853 49 90</a><a href="mailto:qaztasymal.kz@gmail.com">qaztasymal.kz@gmail.com</a></div></div>
       <form class="request-form" data-request-form>
         <label><span data-i18n="formName">Имя</span><input name="name" required maxlength="80" autocomplete="name"></label>
-        <label><span data-i18n="formPhone">Телефон</span><input name="phone" type="tel" required minlength="10" maxlength="20" pattern="[\d\s+\(\)\-]{10,20}" autocomplete="tel" placeholder="+7 7__ ___ __ __"></label>
-        <label class="wide"><span data-i18n="formProduct">Что вас интересует?</span><select name="product" required><option value="Qaz Taxi" selected>Qaz Taxi</option><option value="Qaz Tasymal">Qaz Tasymal</option><option value="Qaz Moto">Qaz Moto</option><option value="Qaz POS">Qaz POS</option><option value="Другое" data-i18n="formOther">Другое</option></select></label>
+        <label><span data-i18n="formPhone">Телефон</span><input name="phone" type="tel" inputmode="tel" required maxlength="18" pattern="\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}" autocomplete="tel" placeholder="+7 (___) ___-__-__" data-phone-mask></label>
+        <fieldset class="wide product-chips"><legend data-i18n="formProduct">Что вас интересует?</legend><div><label><input type="checkbox" name="product" value="Qaz Taxi"><span>Qaz Taxi</span></label><label><input type="checkbox" name="product" value="Qaz Tasymal"><span>Qaz Tasymal</span></label><label><input type="checkbox" name="product" value="Qaz Moto"><span>Qaz Moto</span></label><label><input type="checkbox" name="product" value="Qaz POS"><span>Qaz POS</span></label><label><input type="checkbox" name="product" value="Другое"><span data-i18n="formOther">Другое</span></label></div></fieldset>
         <label class="wide"><span data-i18n="formMessage">Комментарий</span><textarea name="message" rows="4" maxlength="1000"></textarea></label>
         <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-dark" type="submit"><span data-i18n="formSubmit">Отправить заявку</span><svg class="icon"><use href="#i-arrow"/></svg></button>

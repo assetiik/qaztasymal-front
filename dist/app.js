@@ -199,27 +199,66 @@ document.getElementById('copy-bin').addEventListener('click', async () => {
 });
 
 const REQUEST_ENDPOINT = 'https://formsubmit.co/ajax/qaztasymal.kz@gmail.com';
+
+// Formats Kazakhstan numbers as +7 (777) 123-45-67. Accepts 8…, +7…, a pasted 10-digit number, and an 8 or +7 typed into the pre-filled "+7 (".
+function formatPhone(value) {
+  const plus = value.lastIndexOf('+');
+  if (plus > 0) value = value.slice(plus); // user started typing their own +7
+  let digits = value.replace(/\D/g, '');
+  if (!digits) return value.includes('+') ? '+' : '';
+  if (value.trim().startsWith('+') || (digits.length === 11 && /^[78]/.test(digits))) digits = digits.slice(1); // drop country code
+  if (digits[0] === '8') digits = digits.slice(1); // KZ numbers never start with 8 after +7
+  const rest = digits.slice(0, 10);
+  if (!rest) return '+7 (';
+  let out = `+7 (${rest.slice(0, 3)}`;
+  if (rest.length > 3) out += `) ${rest.slice(3, 6)}`;
+  if (rest.length > 6) out += `-${rest.slice(6, 8)}`;
+  if (rest.length > 8) out += `-${rest.slice(8, 10)}`;
+  return out;
+}
+document.querySelectorAll('[data-phone-mask]').forEach(input => {
+  input.addEventListener('input', () => { input.value = formatPhone(input.value); });
+  input.addEventListener('focus', () => { if (!input.value) input.value = '+7 ('; });
+  input.addEventListener('blur', () => { if (input.value === '+7 (') input.value = ''; });
+});
+
 document.querySelectorAll('[data-request-form]').forEach(form => form.addEventListener('submit', async event => {
   event.preventDefault();
   const status = form.querySelector('.form-status');
   const button = form.querySelector('[type=submit]');
-  const data = Object.fromEntries(new FormData(form));
-  if (data._honey) return; // hidden field: only bots fill it
+  const fields = new FormData(form);
+  if (fields.get('_honey')) return; // hidden field: only bots fill it
   const say = (state, ru, kk) => { status.dataset.state = state; status.textContent = lang === 'kk' ? kk : ru; };
+  const products = fields.getAll('product');
+  if (!products.length) {
+    say('error', 'Выберите, что вас интересует.', 'Сізді не қызықтыратынын таңдаңыз.');
+    form.querySelector('[name=product]').focus();
+    return;
+  }
+  const request = { name: fields.get('name').trim(), phone: fields.get('phone').trim(), product: products.join(', '), message: fields.get('message').trim() };
   button.disabled = true;
   say('', 'Отправляем…', 'Жіберілуде…');
   try {
     const response = await fetch(REQUEST_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ name: data.name.trim(), phone: data.phone.trim(), product: data.product, message: data.message.trim(), page: location.pathname, language: lang, _subject: `Заявка с сайта: ${data.product}`, _template: 'table' })
+      body: JSON.stringify({ ...request, page: location.pathname, language: lang, _subject: `Заявка с сайта: ${request.product}`, _template: 'table' })
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok || String(result.success) !== 'true') throw new Error(result.message || response.status);
+    if (!response.ok || String(result.success) !== 'true') throw new Error(result.message || `HTTP ${response.status}`);
     form.reset();
     say('ok', 'Спасибо! Заявка отправлена — мы скоро свяжемся с вами.', 'Рахмет! Өтінім жіберілді — жақында хабарласамыз.');
-  } catch (_) {
-    say('error', 'Не удалось отправить заявку. Позвоните нам: +7 776 853 49 90.', 'Өтінім жіберілмеді. Бізге қоңырау шалыңыз: +7 776 853 49 90.');
+  } catch (error) {
+    console.warn('Request form:', error.message);
+    // Keep the request: hand the filled-in text over to WhatsApp instead.
+    const text = `Заявка с сайта Qaz Group\nИнтересует: ${request.product}\nИмя: ${request.name}\nТелефон: ${request.phone}${request.message ? `\nКомментарий: ${request.message}` : ''}`;
+    say('error', 'Не удалось отправить заявку. ', 'Өтінім жіберілмеді. ');
+    const link = document.createElement('a');
+    link.href = `https://wa.me/77768534990?text=${encodeURIComponent(text)}`;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = lang === 'kk' ? 'WhatsApp арқылы жіберу →' : 'Отправить в WhatsApp →';
+    status.append(link);
   } finally { button.disabled = false; }
 }));
 
