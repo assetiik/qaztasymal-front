@@ -27,6 +27,7 @@ const kz = {
   posFeaturesEyebrow:'МҮМКІНДІКТЕР', posFeaturesTitle:'Бүкіл мекеме бір жүйеде', posF1T:'Касса', posF1D:'Тапсырыстар, жеңілдіктер, қайтарулар және ауысымдар. Қолма-қол, картамен және QR арқылы төлеу.', posF2T:'QR-мәзір', posF2D:'Қонақ мәзірді телефоннан ашып, тапсырысты үстел басынан береді.', posF3T:'Ас үй экраны', posF3D:'Тапсырыстар бірден ас үйге түседі — қағазсыз, залда жүгірмей.', posF4T:'Қойма', posF4D:'Өнімдерді қабылдау, есептен шығару және қалдықтар бақылауда.', posF5T:'Аналитика', posF5D:'Түсім, орташа чек және танымал тағамдар — нақты уақытта.', posF6T:'Qaz Tasymal-мен жеткізу', posF6D:'Жеткізуді қосып, Qaztasymal қосымшасынан тапсырыс қабылдаңыз.',
   posStepsTitle:'Qaz POS-ты қалай қосуға болады', posS1T:'Өтінім және демо', posS1D:'Жүйені өз мекемеңіздің мысалында көрсетеміз.', posS2T:'Баптау', posS2D:'Құрылғыларды қосып, мәзірді енгіземіз және қызметкерлерді оқытамыз.', posS3T:'Жұмыс және өсу', posS3D:'Сатылымды бақылап, дамыңыз — біз әрқашан байланыстамыз.',
   motoAlt:'Курьер қобдишасы бар көгілдір электромопед және ауыспалы батарея', posAlt:'Мейрамхана кассасы, чек принтері, төлем терминалы және QR-мәзір',
+  waAria:'WhatsApp-қа жазу',
   close:'Жабу', dialogEyebrow:'ӘРҚАШАН ҚОЛЫҢЫЗДА', forClients:'Клиенттерге', forBusiness:'Бизнеске', dialogNote:'Ресми қосымшалар дүкендерінен жүктеу'
 };
 
@@ -113,6 +114,11 @@ function setLanguage(next, persist = true) {
   metaDescription.content = (lang === 'kk' && root.dataset.descriptionKk) || ruMeta.description;
   updateService(selectedService);
   updateApp(selectedApp);
+  const product = document.querySelector('.desktop-nav a[aria-current]')?.textContent;
+  const waText = lang === 'kk'
+    ? `Сәлеметсіз бе! Qaz Group сайтынан жазып отырмын${product ? `, ${product} қызықтырады` : ''}.`
+    : `Здравствуйте! Пишу с сайта Qaz Group${product ? `, интересует ${product}` : ''}.`;
+  document.querySelectorAll('[data-wa]').forEach(link => { link.href = `https://wa.me/77768534990?text=${encodeURIComponent(waText)}`; });
   if (persist) {
     try { localStorage.setItem('qaztasymal-language', lang); } catch (_) { /* Language works without local storage. */ }
     const url = new URL(window.location.href);
