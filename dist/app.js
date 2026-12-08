@@ -198,7 +198,7 @@ document.getElementById('copy-bin').addEventListener('click', async () => {
   } catch (_) { showToast(lang === 'kk' ? 'БСН: 240140010693' : 'БИН: 240140010693'); }
 });
 
-const REQUEST_ENDPOINT = 'https://formsubmit.co/ajax/qaztasymal.kz@gmail.com';
+const REQUEST_ENDPOINT = '/api/request'; // server/request_mailer.py behind Nginx
 
 // Formats Kazakhstan numbers as +7 (777) 123-45-67. Accepts 8…, +7…, a pasted 10-digit number, and an 8 or +7 typed into the pre-filled "+7 (".
 function formatPhone(value) {
@@ -242,7 +242,7 @@ document.querySelectorAll('[data-request-form]').forEach(form => form.addEventLi
     const response = await fetch(REQUEST_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...request, page: location.pathname, language: lang, _subject: `Заявка с сайта: ${request.product}`, _template: 'table' })
+      body: JSON.stringify({ ...request, page: location.pathname, language: lang })
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || String(result.success) !== 'true') throw new Error(result.message || `HTTP ${response.status}`);

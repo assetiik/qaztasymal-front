@@ -4,9 +4,9 @@ Static RU/KZ site of Qaz Group. Pages: `/` (group home), `/taxi/`, `/tasymal/` (
 
 ## Request form
 
-Every page ends with a request form. Submissions go to qaztasymal.kz@gmail.com through FormSubmit (`REQUEST_ENDPOINT` in `dist/app.js`), with no backend needed.
-The first real submission sends FormSubmit an activation email to that inbox. Click "Activate Form" in it once, or requests are not delivered.
-After activation FormSubmit can give a random alias for the address; put it in `REQUEST_ENDPOINT` to hide the email from the page source.
+Every page ends with a request form. It posts JSON to `/api/request`, which Nginx proxies to `server/request_mailer.py` (127.0.0.1:8787, systemd unit `qaz-request`). The script emails qaztasymal.kz@gmail.com through Gmail SMTP.
+Credentials live only on the server in `/etc/qaz-request.env` (mode 600): `GMAIL_USER` and `GMAIL_APP_PASSWORD` (a Google app password). After changing them run `systemctl restart qaz-request`.
+If sending fails, the form offers to send the request through WhatsApp instead.
 
 # Qaztasymal landing page (now /tasymal/)
 
