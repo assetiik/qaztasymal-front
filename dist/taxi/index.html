@@ -14,8 +14,8 @@
   <meta property="og:image" content="https://qaztasymal.kz/assets/hero.png">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/assets/fonts.css">
-  <link rel="stylesheet" href="/styles.css?v=6">
-  <script src="/app.js?v=6" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <script src="/app.js?v=7" defer></script>
 </head>
 <body>
   <a href="#main" class="skip-link" data-i18n="skip">Перейти к содержимому</a>
@@ -68,15 +68,34 @@
       </div>
       <div class="hero-art">
         <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
-        <img src="/assets/hero.png" class="hero-image" fetchpriority="high" width="1024" height="1024" alt="Бирюзовое такси, курьерский скутер и посылка" data-i18n-alt="heroAlt"><div class="floating-tag tag-taxi"><span class="tag-icon"><svg class="icon"><use href="#i-car"/></svg></span><span><strong>Qaz Taxi</strong><small data-i18n="taxiTag">Туда, где вас ждут</small></span></div><div class="floating-tag tag-delivery"><span class="tag-icon"><svg class="icon"><use href="#i-check"/></svg></span><span><strong data-i18n="taxiPayTag">Оплата</strong><small data-i18n="taxiPayTagSmall">Картой или наличными</small></span></div>
+        <img src="/assets/taxi.jpg" class="hero-image" fetchpriority="high" width="1024" height="1024" alt="Белое такси с бирюзовой оклейкой на городской дороге" data-i18n-alt="taxiAlt"><div class="floating-tag tag-taxi"><span class="tag-icon"><svg class="icon"><use href="#i-car"/></svg></span><span><strong>Qaz Taxi</strong><small data-i18n="taxiTag">Туда, где вас ждут</small></span></div><div class="floating-tag tag-delivery"><span class="tag-icon"><svg class="icon"><use href="#i-check"/></svg></span><span><strong data-i18n="taxiPayTag">Оплата</strong><small data-i18n="taxiPayTagSmall">Картой или наличными</small></span></div>
       </div>
+    </section>
+    <section class="services section container" id="route" aria-labelledby="service-title">
+      <div class="service-panel reveal" id="service-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-taxi" data-active="taxi">
+        <div class="service-story" aria-live="polite"><span class="eyebrow" id="service-category">ПОЕЗДКИ ПО ГОРОДУ</span><h3 id="service-title">Следующая остановка —<br>ваши планы.</h3><p id="service-description">На работу, на встречу или домой. Укажите маршрут в Qaztasymal и закажите такси прямо в приложении.</p><ul id="service-features" class="check-list"><li>Маршрут и поездка на карте</li><li>Оплата картой или наличными</li><li>История поездок в приложении</li></ul><a class="text-link" href="#how-it-works"><span id="service-cta">Поехали с Qaz Taxi</span><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+        <div class="route-visual" aria-hidden="true">
+          <svg class="map-illustration" viewBox="0 0 580 350" fill="none"><rect width="580" height="350" fill="#e5efeb"/><g fill="#d6e4db"><rect x="26" y="24" width="94" height="70" rx="16"/><rect x="148" y="18" width="122" height="76" rx="16"/><rect x="302" y="18" width="100" height="76" rx="16"/><rect x="430" y="18" width="130" height="76" rx="16"/><rect x="28" y="124" width="92" height="92" rx="18"/><rect x="154" y="126" width="104" height="90" rx="14"/><rect x="305" y="127" width="88" height="90" rx="16"/><rect x="430" y="126" width="124" height="90" rx="16"/><rect x="26" y="246" width="94" height="88" rx="16"/><rect x="148" y="249" width="122" height="80" rx="16"/><rect x="305" y="247" width="94" height="90" rx="16"/><rect x="430" y="247" width="124" height="88" rx="16"/></g><g stroke="#fff" stroke-width="22"><path d="M0 110h580M0 232h580M136 0v350M286 0v350M415 0v350"/></g><path class="route-line" d="M136 280v-145q0-25 25-25h229q25 0 25 25v50" stroke="#17abc5" stroke-width="6" stroke-linecap="round"/><circle cx="136" cy="280" r="12" fill="white" stroke="#17abc5" stroke-width="5"/><circle cx="415" cy="185" r="17" fill="#17abc5"/><circle cx="415" cy="185" r="6" fill="white"/><g fill="#aacdb6"><circle cx="57" cy="153" r="11"/><circle cx="80" cy="172" r="13"/><circle cx="50" cy="183" r="9"/><circle cx="339" cy="280" r="13"/><circle cx="367" cy="293" r="16"/></g></svg>
+          <div class="route-end"><span class="route-dot"></span><span data-i18n="routeFinish">Ваши планы</span></div>
+          <div class="route-vehicle"><svg class="icon" id="route-icon"><use href="#i-car"/></svg></div>
+          <div class="route-start"><svg class="icon"><use href="#i-pin"/></svg><span data-i18n="routeStart">Вы здесь</span></div>
+          <div class="route-legend" data-i18n="routeLegend">Каждый маршрут начинается с вас</div>
+        </div>
+      </div>
+      <p class="service-note" data-i18n="serviceNote">Доступные услуги и предложения зависят от вашего адреса. Посмотрите их в приложении.</p>
     </section>
     <section class="section container" id="features" aria-labelledby="features-title">
       <div class="section-heading reveal"><div><span class="eyebrow" data-i18n="taxiFeaturesEyebrow">ПОЧЕМУ QAZ TAXI</span><h2 id="features-title" data-i18n="taxiFeaturesTitle">Поездка без лишних забот</h2></div></div>
       <div class="feature-grid reveal"><article class="feature-card"><span class="tag-icon"><svg class="icon"><use href="#i-pin"/></svg></span><h3 data-i18n="taxiF1T">Маршрут на карте</h3><p data-i18n="taxiF1D">Укажите, откуда и куда ехать, — поездка отображается на карте.</p></article><article class="feature-card"><span class="tag-icon"><svg class="icon"><use href="#i-check"/></svg></span><h3 data-i18n="taxiF2T">Удобная оплата</h3><p data-i18n="taxiF2D">Платите картой или наличными — как вам удобно.</p></article><article class="feature-card"><span class="tag-icon"><svg class="icon"><use href="#i-chart"/></svg></span><h3 data-i18n="taxiF3T">История поездок</h3><p data-i18n="taxiF3D">Все ваши поездки сохраняются в приложении.</p></article></div>
     </section>
-    <section class="container" aria-labelledby="steps-title">
-      <div class="steps-panel reveal"><div><span class="eyebrow" data-i18n="howEyebrow">НАЧАТЬ ПРОЩЕ, ЧЕМ КАЖЕТСЯ</span><h2 id="steps-title" data-i18n="taxiStepsTitle">Как заказать такси</h2><p class="section-intro" data-i18n="taxiDriverText">Хотите стать водителем Qaz Taxi? Оставьте заявку — расскажем об условиях подключения.</p></div><ol class="steps"><li><span class="step-number">01</span><div><h3 data-i18n="taxiS1T">Скачайте приложение</h3><p data-i18n="taxiS1D">Установите Qaztasymal из App Store или Google Play и зарегистрируйтесь.</p></div></li><li><span class="step-number">02</span><div><h3 data-i18n="taxiS2T">Выберите Qaz Taxi</h3><p data-i18n="taxiS2D">Укажите адрес подачи и куда нужно поехать.</p></div></li><li><span class="step-number">03</span><div><h3 data-i18n="taxiS3T">Дальше — ваши планы</h3><p data-i18n="taxiS3D">Подтвердите заказ и следите за машиной в приложении.</p></div></li></ol></div>
+    <section class="how-section section container" id="how-it-works" aria-labelledby="how-title">
+      <div class="phone-stage reveal">
+        <div class="phone-orbit"></div><div class="phone-orbit second"></div><span class="phone-sticker"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="phoneSticker">Всё под рукой</span></span>
+        <div class="phone-frame"><div class="phone-top"><span>9:41</span><span class="island"></span><span class="phone-status">▮▮▮ <span>▰</span></span></div><img src="/assets/app-screen.jpg" width="354" height="667" loading="lazy" alt="Главный экран приложения Qaztasymal" data-i18n-alt="screenAlt"><div class="phone-bottom"></div></div>
+        <div class="phone-stage-caption"><span class="small-brand-dot"></span>Qaztasymal<span data-i18n="phoneCaption">Ваш город в кармане</span></div>
+      </div>
+      <div class="how-content reveal"><span class="eyebrow" data-i18n="howEyebrow">НАЧАТЬ ПРОЩЕ, ЧЕМ КАЖЕТСЯ</span><h2 id="how-title" data-i18n="taxiStepsTitle">Как заказать такси</h2><p class="section-intro" data-i18n="howIntro">Пара привычных действий — и можно возвращаться к тому, что важно для вас.</p>
+        <ol class="steps"><li><span class="step-number">01</span><div><h3 data-i18n="taxiS1T">Скачайте приложение</h3><p data-i18n="taxiS1D">Установите Qaztasymal из App Store или Google Play и зарегистрируйтесь.</p></div></li><li><span class="step-number">02</span><div><h3 data-i18n="taxiS2T">Выберите Qaz Taxi</h3><p data-i18n="taxiS2D">Укажите адрес подачи и куда нужно поехать.</p></div></li><li><span class="step-number">03</span><div><h3 data-i18n="taxiS3T">Дальше — ваши планы</h3><p data-i18n="taxiS3D">Подтвердите заказ и следите за машиной в приложении.</p></div></li></ol><div class="store-buttons"><a class="store-badge" href="https://apps.apple.com/kz/app/qaztasymal-kz/id6473836611" target="_blank" rel="noopener noreferrer" aria-label="Qaztasymal в App Store" data-i18n-aria="appleAria"><svg><use href="#i-apple"/></svg><span><small data-i18n="storeApple">Загрузите в</small><strong>App Store</strong></span></a><a class="store-badge" href="https://play.google.com/store/apps/details?id=com.thousand.qaztasymal" target="_blank" rel="noopener noreferrer" aria-label="Qaztasymal в Google Play" data-i18n-aria="googleAria"><svg><use href="#i-play"/></svg><span><small data-i18n="storeGoogle">Доступно в</small><strong>Google Play</strong></span></a></div></div>
     </section>
 
     <section class="request-section container reveal" id="request" aria-labelledby="request-title">
