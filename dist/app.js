@@ -11,6 +11,21 @@ const kz = {
   faqEyebrow:'БӘРІ ТҮСІНІКТІ', faqTitle:'Сұрақтарыңыз бар ма?<br>Біз жаныңыздамыз.', faqIntro:'Қосымша мен сервистің мүмкіндіктерін түсінуге көмектесеміз.', writeUs:'Бізге жазу', phoneGeneral:'Жалпы сұрақтар', phoneRestaurants:'Мейрамханалармен серіктестік', faq1Q:'Qaztasymal қайда жұмыс істейді?', faq1A:'Qaztasymal — Қазақстан бойынша такси тапсырыс беру және курьерлік жеткізу сервисі. Қолжетімді қызметтерді, дүкендер мен мейрамханаларды көру үшін қосымшада мекенжайыңызды көрсетіңіз.', faq2Q:'Таксиге немесе жеткізуге қалай тапсырыс беруге болады?', faq2A:'Qaztasymal-ды жүктеп, тіркеліңіз және басты экраннан қажетті қызметті таңдаңыз. Мекенжайларды, тапсырыс мәліметтерін толтырып, тапсырысты қосымшада растаңыз.', faq3Q:'Бағасын қайдан көруге болады?', faq3A:'Ағымдағы бағаны және қолжетімді төлем тәсілдерін тапсырыс беру кезінде қосымшадан қараңыз. Шарттар таңдалған қызмет пен тапсырыс параметрлеріне байланысты.', faq4Q:'Дүкенді немесе мейрамхананы қалай қосуға болады?', faq4A:'<a href="tel:+77718534990">+7 771 853 49 90</a> телефоны немесе <a href="mailto:qaztasymal.business@gmail.com">qaztasymal.business@gmail.com</a> электрондық поштасы арқылы бізбен байланысыңыз. Командамыз серіктестік шарттары және QaztasymalPro-мен жұмыс істеу туралы айтып береді.',
   downloadEyebrow:'БҮГІНГІ КҮНДІ ЖЕҢІЛДЕТЕЙІК ПЕ?', downloadTitle:'Әр күніңіз —<br>Qaztasymal-мен.', downloadText:'Такси, жеткізу және күнделікті істер — бір қосымшада.', qrCaption:'Камераны бағыттаңыз.<br>Сіз жолға дайынсыз.',
   footerTagline:'Күніңізге серік боламыз.', companyShort:'ЖШС TLC «Qaztasymal»', companyFull:'Жауапкершілігі шектеулі серіктестік TLC «Qaztasymal»', binLabel:'БСН', copyBin:'БСН көшіру', registrationLabel:'Тіркелу күні:', addressLabel:'Заңды мекенжайы', companyAddress:'Қазақстан Республикасы, Алматы қаласы, Алатау ауданы, Алгабас шағын ауданы, Сазсырнай көшесі, 8-үй', activityLabel:'Қызмет түрі', companyActivity:'Бүкіл Қазақстан бойынша такси тапсырыс беру және курьерлік жеткізілім қызметі', oked:'ЭҚЖЖ 96090', rights:'Барлық құқықтар қорғалған.', privacy:'Құпиялылық саясаты', backTop:'Жоғары',
+  groupHome:'Qaz Group — басты бет', requestCta:'Өтінім қалдыру', more:'Толығырақ', ourProducts:'Біздің өнімдер', groupTagline:'Қала мен бизнеске арналған сервистер.', motoTag:'Электромопедтер жалға', posTag:'Ақылды мейрамхана',
+  groupEyebrow:'ҚАЗАҚСТАНДЫҚ СЕРВИСТЕР ЭКОЖҮЙЕСІ', groupTitle1:'Бір қала.', groupTitle2:'Төрт сервис.', groupDescription:'Qaz Group такси, жеткізу, электромопед жалға беру және мейрамханаларды автоматтандыруды біріктіреді. Қала мен бизнеске күн сайын қажеттінің бәрі.',
+  productsEyebrow:'БІЗДІҢ ӨНІМДЕР', productsTitle:'Төрт сервис — бір команда', productsAside:'Қала тұрғындары<br>мен бизнес үшін.', cardTaxiLabel:'ҚАЛА ІШІНДЕГІ САПАРЛАР', cardTaxiText:'Таксиге бірнеше түртумен тапсырыс беріңіз: бағыт, көлік және төлем — қосымшада.', cardTasymalLabel:'ЖЕТКІЗУ', cardTasymalText:'Курьер және дүкендерден, дәріханалардан, мейрамханалардан тапсырыс — мекенжайыңызға жеткізумен.', cardMotoLabel:'ЭЛЕКТРОМОПЕД ЖАЛҒА БЕРУ', cardMotoText:'Курьерлер мен қала ішіндегі сапарларға электромопедтер — көлік сатып алмай-ақ.', cardPosLabel:'АҚЫЛДЫ МЕЙРАМХАНАЛАР', cardPosText:'Касса, QR-мәзір, ас үй, қойма және мекеме аналитикасы — бір жүйеде.',
+  aboutFeaturesEyebrow:'КОМПАНИЯ ТУРАЛЫ', aboutFeaturesTitle:'Қалаға қызмет ететін технологиялар', aboutF1T:'Қазақстанда жасалған', aboutF1D:'Қалаларымызға арналған сервистерді жергілікті жолдарды, төлем тәсілдері мен әдеттерді ескеріп жасаймыз.', aboutF2T:'Бір экожүйе', aboutF2D:'Сапарлар, жеткізу, курьерлерге арналған көлік және мекемелерді автоматтандыру бірге жұмыс істейді.', aboutF3T:'Серіктестерге жақын', aboutF3D:'Жүргізушілерді, курьерлерді, дүкендер мен мейрамханаларды қосып, үнемі байланыста боламыз.',
+  groupDriverText:'Qaz Taxi-де жолаушы тасымалдаңыз немесе Qaz Tasymal тапсырыстарын жеткізіңіз. Жұмысқа электромопед — Qaz Moto-да.', groupBusinessText:'Жеткізуді Qaz Tasymal арқылы қосып, залды, ас үйді және қойманы Qaz POS-пен автоматтандырыңыз.', connectBusiness:'Бизнесті қосу',
+  requestEyebrow:'СҰРАҚТАРЫҢЫЗ ҚАЛДЫ МА?', requestTitle:'Өтінім қалдырыңыз', requestText:'Біз сізбен хабарласып, Qaz Group өнімдері туралы айтып береміз және серіктестік бойынша сұрақтарға жауап береміз.', formName:'Атыңыз', formPhone:'Телефон', formProduct:'Сізді не қызықтырады?', formOther:'Басқа', formMessage:'Түсініктеме', formSubmit:'Өтінім жіберу', formNote:'Түймені басу арқылы сіз <a href="/privacy/">құпиялылық саясатымен</a> келісесіз.',
+  taxiEyebrow:'QAZ TAXI · ҚАЛА ІШІНДЕГІ САПАРЛАР', taxiTitle1:'Сізді күткен', taxiTitle2:'жерге.', taxiDescription:'Qaztasymal қосымшасындағы қалалық такси: бағытты көрсетіп, төлем тәсілін таңдаңыз және көлікті картадан бақылаңыз.', taxiFootnote:'Qaz Taxi Qaztasymal қосымшасында жұмыс істейді', taxiPayTag:'Төлем', taxiPayTagSmall:'Картамен немесе қолма-қол',
+  taxiFeaturesEyebrow:'НЕГЕ QAZ TAXI', taxiFeaturesTitle:'Артық әурешіліксіз сапар', taxiF1T:'Бағыт картада', taxiF1D:'Қайдан және қайда бару керегін көрсетіңіз — сапар картада көрінеді.', taxiF2T:'Ыңғайлы төлем', taxiF2D:'Картамен немесе қолма-қол төлеңіз — өзіңізге ыңғайлысын таңдаңыз.', taxiF3T:'Сапарлар тарихы', taxiF3D:'Барлық сапарларыңыз қосымшада сақталады.',
+  taxiStepsTitle:'Таксиге қалай тапсырыс беруге болады', taxiDriverText:'Qaz Taxi жүргізушісі болғыңыз келе ме? Өтінім қалдырыңыз — қосылу шарттарын айтып береміз.', taxiS1T:'Қосымшаны жүктеңіз', taxiS1D:'Qaztasymal қосымшасын App Store немесе Google Play дүкенінен орнатып, тіркеліңіз.', taxiS2T:'Qaz Taxi таңдаңыз', taxiS2D:'Көлік келетін мекенжайды және баратын жеріңізді көрсетіңіз.', taxiS3T:'Әрі қарай — өз жоспарыңыз', taxiS3D:'Тапсырысты растап, көлікті қосымшадан бақылаңыз.',
+  motoEyebrow:'QAZ MOTO · ЭЛЕКТРОМОПЕД ЖАЛҒА БЕРУ', motoTitle1:'Тапсырыс көп.', motoTitle2:'Шығын аз.', motoDescription:'Курьерлер мен қала ішіндегі сапарларға электромопед жалға беру. Бензинсіз, көлік сатып алмай-ақ — алыңыз да, жұмыс істеңіз.', motoCta:'Электромопед жалға алу', motoTag1:'Электр', motoTag1Small:'Тыныш әрі үнемді', motoTag2:'Курьерлерге', motoTag2Small:'Жеткізуде жұмыс істеңіз',
+  motoFeaturesEyebrow:'НЕГЕ QAZ MOTO', motoFeaturesTitle:'Сізге жұмыс істейтін көлік', motoF1T:'Жанармайды үнемдеу', motoF1D:'Электромопедке бензин керек емес: зарядтау жанармай құюдан арзанға түседі.', motoF2T:'Курьерлік жұмысқа', motoF2D:'Qaz Tasymal және басқа сервистерде жеткізу үшін ыңғайлы.', motoF3T:'Көлік сатып алмай', motoF3D:'Мопедке ақша салудың қажеті жоқ — жалға алып, жұмысты бастайсыз.', motoF4T:'Бизнеске', motoF4D:'Жеткізу қызметіңізге электромопедтер — компания үшін шарттарды талқылаймыз.',
+  motoStepsTitle:'Қалай жалға алуға болады', motoS1T:'Өтінім қалдырыңыз', motoS1D:'Атыңыз бен телефоныңызды көрсетіңіз — менеджер қайта қоңырау шалады.', motoS2T:'Шарттарды таңдаңыз', motoS2D:'Міндеттеріңізге сай электромопед пен жалға алу мерзімін таңдаймыз.', motoS3T:'Алыңыз да, жолға шығыңыз', motoS3D:'Шартты рәсімдеп, электромопедті береміз — жұмыс істей беруге болады.',
+  posEyebrow:'QAZ POS · АҚЫЛДЫ МЕЙРАМХАНАЛАР', posTitle1:'Ойлайтын', posTitle2:'мейрамхана.', posDescription:'Касса, QR-мәзір, ас үй экраны, қойма және аналитика — кафе, мейрамхана және желілерге арналған бір жүйе.', posCta:'Демо алу', posTag1:'Тапсырыс #1842', posTag1Small:'Ас үйге жіберілді', posTag2:'Аналитика', posTag2Small:'Ауысымдағы түсім',
+  posFeaturesEyebrow:'МҮМКІНДІКТЕР', posFeaturesTitle:'Бүкіл мекеме бір жүйеде', posF1T:'Касса', posF1D:'Тапсырыстар, жеңілдіктер, қайтарулар және ауысымдар. Қолма-қол, картамен және QR арқылы төлеу.', posF2T:'QR-мәзір', posF2D:'Қонақ мәзірді телефоннан ашып, тапсырысты үстел басынан береді.', posF3T:'Ас үй экраны', posF3D:'Тапсырыстар бірден ас үйге түседі — қағазсыз, залда жүгірмей.', posF4T:'Қойма', posF4D:'Өнімдерді қабылдау, есептен шығару және қалдықтар бақылауда.', posF5T:'Аналитика', posF5D:'Түсім, орташа чек және танымал тағамдар — нақты уақытта.', posF6T:'Qaz Tasymal-мен жеткізу', posF6D:'Жеткізуді қосып, Qaztasymal қосымшасынан тапсырыс қабылдаңыз.',
+  posStepsTitle:'Qaz POS-ты қалай қосуға болады', posS1T:'Өтінім және демо', posS1D:'Жүйені өз мекемеңіздің мысалында көрсетеміз.', posS2T:'Баптау', posS2D:'Құрылғыларды қосып, мәзірді енгіземіз және қызметкерлерді оқытамыз.', posS3T:'Жұмыс және өсу', posS3D:'Сатылымды бақылап, дамыңыз — біз әрқашан байланыстамыз.',
   close:'Жабу', dialogEyebrow:'ӘРҚАШАН ҚОЛЫҢЫЗДА', forClients:'Клиенттерге', forBusiness:'Бизнеске', dialogNote:'Ресми қосымшалар дүкендерінен жүктеу'
 };
 
@@ -36,6 +51,9 @@ document.querySelectorAll('[data-i18n]').forEach(el => { ru[el.dataset.i18n] = e
 document.querySelectorAll('[data-i18n-aria]').forEach(el => { ru[el.dataset.i18nAria] = el.getAttribute('aria-label'); });
 document.querySelectorAll('[data-i18n-alt]').forEach(el => { ru[el.dataset.i18nAlt] = el.alt; });
 const dialog = document.getElementById('download-dialog');
+const servicePanel = document.getElementById('service-panel');
+const metaDescription = document.querySelector('meta[name="description"]');
+const ruMeta = { title: document.title, description: metaDescription.content };
 let lang = 'ru';
 let selectedService = 'taxi';
 let selectedApp = 'client';
@@ -43,6 +61,7 @@ let toastTimer;
 
 function updateService(service) {
   selectedService = service;
+  if (!servicePanel) return;
   const item = services[lang][service];
   document.querySelectorAll('[data-service]').forEach(button => {
     const active = button.dataset.service === service;
@@ -63,6 +82,7 @@ function updateService(service) {
 
 function updateApp(app) {
   selectedApp = app;
+  if (!dialog) return;
   const business = app === 'business';
   document.querySelectorAll('[data-app]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.app === app)));
   const appName = business ? 'QaztasymalPro' : 'Qaztasymal';
@@ -86,9 +106,10 @@ function setLanguage(next, persist = true) {
   document.querySelectorAll('[data-i18n-alt]').forEach(el => { if (dictionary[el.dataset.i18nAlt]) el.alt = dictionary[el.dataset.i18nAlt]; });
   document.querySelectorAll('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
   document.querySelector('.language-switch').setAttribute('aria-label', lang === 'kk' ? 'Тілді таңдау' : 'Выбор языка');
-  document.querySelector('.dialog-tabs').setAttribute('aria-label', lang === 'kk' ? 'Қосымшаны таңдау' : 'Выбор приложения');
-  document.title = lang === 'kk' ? 'Qaztasymal — Қазақстандағы такси және жеткізу' : 'Qaztasymal — такси и доставка в Казахстане';
-  document.querySelector('meta[name="description"]').content = lang === 'kk' ? 'Қала жақын. Күніңіз жеңіл. Qaztasymal — такси, курьерлік жеткізу, дүкендер, дәріханалар мен мейрамханалар бір қосымшада.' : 'Город ближе. День проще. Qaztasymal — такси, курьерская доставка, магазины, аптеки и рестораны в одном приложении. Скачайте для iOS и Android.';
+  document.querySelector('.dialog-tabs')?.setAttribute('aria-label', lang === 'kk' ? 'Қосымшаны таңдау' : 'Выбор приложения');
+  const root = document.documentElement;
+  document.title = (lang === 'kk' && root.dataset.titleKk) || ruMeta.title;
+  metaDescription.content = (lang === 'kk' && root.dataset.descriptionKk) || ruMeta.description;
   updateService(selectedService);
   updateApp(selectedApp);
   if (persist) {
@@ -138,6 +159,7 @@ document.querySelectorAll('[data-download]').forEach(button => button.addEventLi
   document.body.style.overflow = 'hidden';
 }));
 document.querySelectorAll('[data-app]').forEach(button => button.addEventListener('click', () => updateApp(button.dataset.app)));
+if (dialog) {
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   if (event.target !== dialog) return;
@@ -145,6 +167,7 @@ dialog.addEventListener('click', event => {
   if(event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
 });
 dialog.addEventListener('close', () => { document.body.style.overflow = ''; });
+}
 
 document.querySelectorAll('.faq-list details').forEach(detail => detail.addEventListener('toggle', () => {
   if(detail.open) document.querySelectorAll('.faq-list details').forEach(other => { if(other !== detail) other.open = false; });
@@ -163,6 +186,31 @@ document.getElementById('copy-bin').addEventListener('click', async () => {
     showToast(lang === 'kk' ? 'БСН көшірілді' : 'БИН скопирован');
   } catch (_) { showToast(lang === 'kk' ? 'БСН: 240140010693' : 'БИН: 240140010693'); }
 });
+
+const REQUEST_ENDPOINT = 'https://formsubmit.co/ajax/qaztasymal.kz@gmail.com';
+document.querySelectorAll('[data-request-form]').forEach(form => form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const status = form.querySelector('.form-status');
+  const button = form.querySelector('[type=submit]');
+  const data = Object.fromEntries(new FormData(form));
+  if (data._honey) return; // hidden field: only bots fill it
+  const say = (state, ru, kk) => { status.dataset.state = state; status.textContent = lang === 'kk' ? kk : ru; };
+  button.disabled = true;
+  say('', 'Отправляем…', 'Жіберілуде…');
+  try {
+    const response = await fetch(REQUEST_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ name: data.name.trim(), phone: data.phone.trim(), product: data.product, message: data.message.trim(), page: location.pathname, language: lang, _subject: `Заявка с сайта: ${data.product}`, _template: 'table' })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || String(result.success) !== 'true') throw new Error(result.message || response.status);
+    form.reset();
+    say('ok', 'Спасибо! Заявка отправлена — мы скоро свяжемся с вами.', 'Рахмет! Өтінім жіберілді — жақында хабарласамыз.');
+  } catch (_) {
+    say('error', 'Не удалось отправить заявку. Позвоните нам: +7 776 853 49 90.', 'Өтінім жіберілмеді. Бізге қоңырау шалыңыз: +7 776 853 49 90.');
+  } finally { button.disabled = false; }
+}));
 
 window.addEventListener('scroll', () => document.querySelector('.site-header').classList.toggle('scrolled', window.scrollY > 10), { passive: true });
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

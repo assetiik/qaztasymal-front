@@ -1,4 +1,14 @@
-# Qaztasymal landing page
+# Qaz Group website
+
+Static RU/KZ site of Qaz Group. Pages: `/` (group home), `/taxi/`, `/tasymal/` (former Qaztasymal landing), `/moto/`, `/pos/`, plus `/privacy/` and `/support/`.
+
+## Request form
+
+Every page ends with a request form. Submissions go to qaztasymal.kz@gmail.com through FormSubmit (`REQUEST_ENDPOINT` in `dist/app.js`), with no backend needed.
+The first real submission sends FormSubmit an activation email to that inbox. Click "Activate Form" in it once, or requests are not delivered.
+After activation FormSubmit can give a random alias for the address; put it in `REQUEST_ENDPOINT` to hide the email from the page source.
+
+# Qaztasymal landing page (now /tasymal/)
 
 Static, responsive Russian/Kazakh landing page. Serve `dist/` as the web root; no build or runtime dependencies.
 
