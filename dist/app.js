@@ -30,6 +30,8 @@ const kz = {
   waAria:'WhatsApp-қа жазу',
   taxiAlt:'Қалалық жолдағы көгілдір жапсырмасы бар ақ такси', deliveryAlt:'Сәлемдемелер, курьердің термосөмкесі, дүкен мен дәріхананың пакеттері', motoCaption:'Бірнеше түртумен жалға алу', posCaption:'Мекеме қалтаңызда',
   psMotoName:'Электромопед №24', psMotoNear:'Жаныңызда · 300 м', psMotoTerm:'Жалға алу мерзімі', psDay:'Күн', psWeek:'Апта', psMonth:'Ай', psMotoRent:'Жалға алу', psToday:'Бүгін', psRevenue:'Ауысымдағы түсім', psOrders:'Тапсырыстар', psTable:'4-үстел', psCooking:'Дайындалуда', psNew:'Жаңа', psDelivery:'Жеткізу', psPaid:'Төленді',
+  taxiCaption:'Бірнеше түртумен такси', psFrom:'Қайдан', psHere:'Менің орным', psTo:'Қайда', psWork:'Жұмыс', psCarOnWay:'Көлік жолда', psPayment:'Төлем', psCard:'Карта', psCash:'Қолма-қол', psTaxiOrder:'Такси шақыру',
+  psWhat:'Не жібереміз?', psDocs:'Құжаттар', psParcel:'Сәлемдеме', psFood:'Тамақ', psPickup:'Алып кету', psOffice:'Кеңсе', psDropoff:'Жеткізу', psHome:'Үй', psStatus:'Тапсырыс мәртебесі', psAccepted:'Курьер тапсырысты қабылдады', psPicked:'Сәлемдеме курьерде', psOnWay:'Жолда', psDelivered:'Жеткізілді', psSend:'Курьермен жіберу',
   close:'Жабу', dialogEyebrow:'ӘРҚАШАН ҚОЛЫҢЫЗДА', forClients:'Клиенттерге', forBusiness:'Бизнеске', dialogNote:'Ресми қосымшалар дүкендерінен жүктеу'
 };
 
