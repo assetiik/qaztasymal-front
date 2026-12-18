@@ -3,12 +3,14 @@
 
 Env: GMAIL_USER, GMAIL_APP_PASSWORD, optional MAIL_TO (defaults to GMAIL_USER), PORT (default 8787).
 """
-import html, json, os, smtplib, time
+import html, json, os, re, smtplib, time
 from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 FIELDS = {'name': 'Имя', 'phone': 'Телефон', 'product': 'Интересует', 'message': 'Комментарий'}
 LIMITS = {'name': 100, 'phone': 30, 'product': 200, 'message': 2000}
+PRODUCTS = {'Qaz Taxi', 'Qaz Tasymal', 'Qaz Moto', 'Qaz POS', 'Другое'}
+PHONE = re.compile(r'\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}')  # exactly what the site's phone mask produces
 RATE = 5, 600  # at most 5 requests per IP per 10 minutes
 hits = {}  # shortcut: in-memory per-IP limiter, resets on restart; fine for one small site
 
@@ -19,8 +21,11 @@ def clean(data):
     for key, limit in LIMITS.items():
         value = str(data.get(key) or '').strip()[:limit]
         out[key] = value if key == 'message' else ' '.join(value.split())
-    if not out['name'] or sum(c.isdigit() for c in out['phone']) < 10:
-        raise ValueError('name and phone are required')
+    # Real visitors always send the mask format and known products; scanners send raw payloads.
+    if not out['name'] or re.search(r'[{}<>$%\'"`;]', out['name']) or not PHONE.fullmatch(out['phone']):
+        raise ValueError('bad name or phone')
+    if not out['product'] or not set(out['product'].split(', ')) <= PRODUCTS:
+        raise ValueError('bad product')
     return out
 
 
@@ -84,8 +89,10 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == '__main__':
     import sys
     if sys.argv[1:] == ['--self-test']:
-        assert clean({'name': ' Асет\r\nBcc: x ', 'phone': '+7 (777) 699-04-37'})['name'] == 'Асет Bcc: x'
-        for bad in ({'name': 'A', 'phone': '123'}, {'phone': '+77776990437'}):
+        ok = {'name': ' Асет\r\nBcc: x ', 'phone': '+7 (777) 699-04-37', 'product': 'Qaz Tasymal, Другое'}
+        assert clean(ok)['name'] == 'Асет Bcc: x'
+        for bad in ({'name': 'A', 'phone': '123'}, {**ok, 'phone': '+77001234567'}, {**ok, 'product': 'other'},
+                    {**ok, 'name': '{{7*7}}'}, {**ok, 'name': "a' AND SLEEP(4)--"}, {**ok, 'product': ''}):
             try: clean(bad); raise AssertionError(bad)
             except ValueError: pass
         assert not any(limited('t', 0) for _ in range(5)) and limited('t', 1) and not limited('t', 700)
